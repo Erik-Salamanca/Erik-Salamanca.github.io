@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PROJECT NAME — Erik Salamanca</title>
+  <title>Boeing 737 MAX Crash Analysis — Erik Salamanca</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -192,7 +192,7 @@
       color: var(--muted);
       line-height: 2;
       margin-bottom: 1.4rem;
-      max-width: 680px;
+      max-width: 100%;
     }
     .proj-body p strong { color: var(--text); font-weight: 500; }
 
@@ -348,8 +348,8 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="index.html">J·E</a>
-  <a class="nav-back" href="index.html">Back to Portfolio</a>
+  <a class="nav-logo" href="index.html">E·S</a>
+  <a class="nav-back" href="projects.html">Back to Portfolio</a>
 </nav>
 
 <!-- HERO IMAGE
@@ -358,7 +358,7 @@
      The placeholder shows automatically if the image fails to load.
 -->
 <div class="hero">
-  <img src="YOUR-HERO-IMAGE.jpg" alt="Project hero image"
+  <img src="Images/MAE4300 Boeing Image.avif" alt="Project hero image"
        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
   <div class="hero-placeholder" style="display:none">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -376,189 +376,228 @@
   <!-- HEADER: tags, title, subtitle, stats -->
   <div class="proj-meta">
     <!-- Add/remove/rename tags to match your project -->
-    <span class="proj-tag">Mechanical Engineering</span>
-    <span class="proj-tag">Python</span>
-    <span class="proj-tag">Research</span>
-    <span class="proj-date">Month Year</span>
+    <span class="proj-tag">Engineering</span>
+    <span class="proj-tag">Analysis</span>
+    <span class="proj-tag">Ethics</span>
+    <span class="proj-date">Dec 2026</span>
   </div>
 
-  <h1 class="proj-title">Your Project <em>Title Here</em></h1>
+  <h1 class="proj-title">Boeing 737 MAX Crash Analysis</h1>
 
-  <p class="proj-subtitle">
-    A one or two sentence summary of what this project is and why it matters.
-    Keep it punchy — this is the hook that makes someone want to keep reading.
+
+
+
+
+  <!-- SECTION: Background -->
+  <div class="divider"><span class="divider-label">Background</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>
+      In October of 2018, Lion Air Flight 610 crashed into the Java Sea minutes after taking off from Jakarta, Indonesia, killing 189 people on board.
+      Then, in March of 2019, Ethiopian Airlines Flight 302 crashed as well. This crash also occurred shortly after takeoff, killing 157 people on board. 
+      The thing both of these flights had in common is that the plane that crashed was a Boeing 737 MAX. The 737 MAX had recently been released for 
+      commercial sale in 2017 after a development period of only six years. There are many reasons why these crashes occurred, many of which were entirely 
+      preventable. To understand the story of the 737 MAX, it is important to begin before the plane was ever conceptualized. 
+    </p>
+    <p>
+      In December of 2010, Airbus, Boeing's main competitor, launched its newest plane, the A320neo. This new plane was extremely fuel efficient and quickly
+      captured hundreds of airline orders. In 2011, American Airlines, a longtime Boeing customer, signed a massive deal with Airbus, taking market share
+      away from Boeing. In an attempt to recapture some of the market, Boeing quickly greenlit the development of a new plane, the 737 MAX. 
+    </p>
+    <p>
+      Boeing made several promises to its existing customers about the 737 MAX. One such promise was that pilots would need no new training in order to fly 
+      the new aircraft. Flight simulator training is highly expensive for airlines, and such a promise would be very appealing. They also promised that the 
+      737 MAX would be of a similar fuel usage to the A320neo. Internally they also told engineers that they had a tight schedule as they wanted this plane out in 
+      the market fast. To meet these design constraints in the time frame given to them, engineers had to make quick decisions that used existing products Boeing had already 
+      designed. After issues with the engine weight that would push the nose up, engineers decided to implement a system designed for older high-speed fighter jets Boeing had made. 
+      This software system was called the 
+      Maneuvering Characteristics Augmentation System, or MCAS. This system was designed to automatically push the nose of the plane down if it was deemed to be rising too fast. This 
+      system relied on one of the two angle of attack sensors at the back of the plane. During flight testing, engineers also noticed strange handling at low speeds and made the 
+      decision to expand the MCAS system to activate at lower speeds. 
+    </p>
+    <p>
+      All of these changes had noticeable effects on how the plane would fly. This would violate their promises to their customers if it was released like this and could cause
+      a loss of reputation. So they decided to go to the Federal Aviation Administration (FAA) and argue that the MCAS system should be removed from pilot manuals. The FAA had 
+      been working with Boeing on the certification of aircraft for many years. The relationship between the two groups had switched from regulator and company to two groups working
+      in tandem to certify aircraft. The FAA had even delegated many of the steps for certification to Boeing to do itself. The FAA decided that Boeing could make decisions regarding
+      what needed to be in the pilot manual and many other decisions regarding the 737 MAX. By the end of the certification of the plane, the FAA had delegated around 87% of the 
+      certification process to Boeing. Eventually, the 737 MAX was certified and entered the open market. 
+    </p>
+    <p>
+      These rushed decisions and concealing of the truth led to the Lion Air and Ethiopian Airlines crashes when the angle of attack sensor was faulty and caused the nose to dive,
+      crashing the plane. Pilots, who were not aware of the MCAS software, did not understand what was happening or how to prevent the plane from crashing. These decisions
+      led to the deaths of 346 people. To prevent deaths like this in the future, it is important to understand the ethical failures that occurred and how they could be prevented.
+    </p>
+  </div>
+
+
+
+
+  <!-- SECTION: Ethical Issues -->
+  <div class="divider"><span class="divider-label">Ethical Issues</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>
+      Identifying the underlying ethical issues in this case study is the first step to understanding how these problems could be prevented. In this 
+      section I will identify 3 of the underlying ethical issues that present themselves in this case.
+    </p>
+  </div>
+
+  <div class="callout red">
+    <strong>Ethical issue one:</strong>  Engineers covered up more risky parts of the 737 MAX design from regulators. This made the design unsafe
+    for consumers resulting in the crashes. 
+  </div>
+
+  <div class="callout red">
+    <strong>Ethical issue two:</strong> The FAA allowed too much of the certification process to be overseen by Boeing itself. This led to a situation where
+    Boeing could push their own agenda while skirting around regulations meant to protect people.
+  </div>
+
+  <div class="callout red">
+    <strong>Ethical issue three:</strong> The first crash took place five months before the second crash and was investigated to try to identify the issues that occurred.
+    However, early analysis was done by Boeing and the FAA, who concluded that the main problems were maintenance and pilot error and that the plane was safe to fly with proper
+    procedure. This led to the continuation of the 737 MAX until the Ethiopian Airlines flight five months later. It was not until October of 2019, just under a year after the first crash, 
+    that a third party report came out publicly identifying the real issues that occurred during the crashes and the design flaws. 
+  </div>
+
+
+
+
+
+
+  <!-- SECTION: Defining Terms -->
+  <div class="divider"><span class="divider-label">Assumptions and Defining Terms</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+  <p>
+    When investigating these issues, it is important to acknowledge that there are things we do not know. We will have to make some assumptions about these gaps based 
+    on evidence and norms we know about the situation. 
   </p>
-
-  <!-- QUICK STATS — edit or remove cells as needed -->
-  <div class="proj-stats">
-    <div class="proj-stat">
-      <div class="proj-stat-label">Role</div>
-      <div class="proj-stat-value">Lead Designer</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Duration</div>
-      <div class="proj-stat-value">3 months</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Tools</div>
-      <div class="proj-stat-value">SolidWorks, Python</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Status</div>
-      <div class="proj-stat-value">Completed</div>
-    </div>
   </div>
 
-  <!-- SECTION: OVERVIEW -->
-  <div class="divider"><span class="divider-label">Overview</span><div class="divider-line"></div></div>
+  <div class="callout green">
+    <p><strong>Unknown one:</strong> Why was the MCAS implementation designed to rely on one angle of attack sensor when there were two sensors on the plane?</p>
+    
+    <p><strong>Assumption:</strong> Engineers were under severe time and budget limitations by higher ups that limited their ability to expand the system beyond 
+    the initial testing and implementation. </p>
+
+    <p><strong>Evidence:</strong> It would be typical engineering practice to implement a system with redundancies and it is hard to imagine they would have done otherwise on 
+    purpose. It is also known that the entire project was rushed and cutting corners would not be unexpected.</p>
+  </div>
+
+  <div class="callout green">
+    <p><strong>Unknown two:</strong> How much was the FAA complicit in Boeing's desire to push the 737 MAX toward the open market? </p>
+    
+    <p><strong>Assumption:</strong> It is reasonable to assume that someone in the FAA might have had an incentive in the success of Boeing as a company. </p>
+
+    <p><strong>Evidence:</strong> The FAA looked the other way and gave up power to Boeing to an unreasonable degree. It is also not unheard of for a government official  
+    to use their position for personal gain. </p>
+  </div>
+
+  <div class="callout green">
+    <p><strong>Unknown three:</strong> How much did executives at Boeing know about the design flaws that were in the 737 MAX? </p>
+    
+    <p><strong>Assumption:</strong> Executives likely knew that the design was risky as engineers would have brought it up in project reviews and progress reports. </p>
+
+    <p><strong>Evidence:</strong> Executive culture makes them more likely to take risks with projects. There is also likely a disconnect in the understanding 
+    of how risky the design was between the two groups. </p>
+  </div>
+
 
   <div class="proj-body">
     <p>
-      Write your project overview here. Describe the problem you were solving,
-      the context it came from, and why it was worth pursuing.
-      <strong>Bold key terms or findings</strong> to help readers scan quickly.
-    </p>
-    <p>
-      Add a second paragraph for more context — background research, inspiration,
-      or the constraints you were working within.
+      It is also important to fully define the terms we will be using in our analysis and solution to avoid confusion and uncertainty in our language.
+      Certain words like necessary or sufficient may mean different things to different groups, so having a concrete definition is important.
     </p>
   </div>
 
-  <!-- SINGLE FULL-WIDTH IMAGE -->
-  <div class="img-block">
-    <img src="YOUR-IMAGE-1.jpg" alt="Description of image"
-         onerror="this.style.height='180px'; this.style.background='#161616';" />
-    <div class="img-caption">Fig. 1 — Caption describing what is shown in this image.</div>
-  </div>
-
-  <!-- SECTION: APPROACH -->
-  <div class="divider"><span class="divider-label">Approach</span><div class="divider-line"></div></div>
-
-  <div class="proj-body">
-    <p>
-      Explain your methodology here. How did you break down the problem?
-      What decisions did you make and why? This is a good place to show
-      your engineering or scientific thinking.
-    </p>
-  </div>
-
-  <!-- CALLOUT BOX — highlight a key insight or finding -->
-  <div class="callout">
-    Key insight or important result goes here. Use this box to highlight
-    something you want to make sure the reader notices — a finding, a
-    design decision, or a constraint that shaped everything else.
-  </div>
-
-  <div class="proj-body">
-    <p>
-      Continue explaining your process here. Add as many paragraphs as needed.
-    </p>
-  </div>
-
-  <!-- TWO IMAGES SIDE BY SIDE -->
-  <div class="img-grid-2">
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-2A.jpg" alt="Description"
-           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
-      <div class="img-caption">Fig. 2a — Caption for left image.</div>
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-2B.jpg" alt="Description"
-           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
-      <div class="img-caption">Fig. 2b — Caption for right image.</div>
-    </div>
-  </div>
-
-  <!-- SECTION: RESULTS -->
-  <div class="divider"><span class="divider-label">Results</span><div class="divider-line"></div></div>
-
-  <div class="proj-body">
-    <p>
-      Describe your results and outcomes. Be specific — numbers, comparisons,
-      and concrete takeaways are more compelling than vague claims.
-    </p>
-  </div>
-
-  <!-- BULLET LIST — key outcomes or findings -->
   <ul class="proj-list">
-    <li><strong>Result one:</strong> describe the specific outcome or finding here.</li>
-    <li><strong>Result two:</strong> another key result with specific detail.</li>
-    <li><strong>Result three:</strong> a third takeaway, lesson learned, or metric.</li>
-    <li><strong>Result four:</strong> add or remove list items as needed.</li>
+    <li><strong>Safety</strong> should be defined as investigating and preventing all avenues of failure. Solutions should be peer reviewed and tested before products
+    are allowed to enter open markets.</li>
+    <li><strong>Necessary information</strong> should be defined as supplying any and all information that has an effect on a party to that party.</li>
+    <li><strong>Significant testing</strong> should be defined as testing the product under many non-optimal testing conditions.</li>
+    <li><strong>Influence</strong> should be defined as any action that would change how a person makes a decision in a manner that they otherwise would not.</li>
+    <li><strong>Inspection</strong> should be defined as independent engineers and technicians ensuring the design and build is up to safety standards and advise on failure
+    avenues that may have been missed.</li>
   </ul>
 
-  <!-- THREE IMAGES IN A ROW — good for process shots or iterations -->
-  <div class="img-grid-3">
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3A.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#161616';" />
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3B.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#1e1e1e';" />
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3C.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#161616';" />
-    </div>
-  </div>
 
-  <!-- SECTION: REFLECTION -->
-  <div class="divider"><span class="divider-label">Reflection</span><div class="divider-line"></div></div>
+
+  <!------------ SECTION: Analysis ----------------->
+  <div class="divider"><span class="divider-label">Analysis</span><div class="divider-line"></div></div>
 
   <div class="proj-body">
     <p>
-      What did you learn? What would you do differently? This section shows
-      self-awareness and growth — qualities that matter to research advisors,
-      employers, and admissions committees alike.
+      With all of this information we can truly start to understand what happened to allow these issues to occur. First, it is clear that engineers did not adhere
+      to significant testing and safety standards when designing the 737 MAX. This is due to influence from executives in the company pushing for a more risky design. 
+      This is not meant to push responsibility off of engineers, but to acknowledge why they made these decisions. Engineers still should have pushed back on these decisions 
+      and made different choices for the design. The reason they did not is likely due to concern around their job security and livelihood.
+    </p>
+    <p>
+      The FAA and Boeing also did not conduct significant testing of the 737 MAX during the design process. One sensor controlling a whole system should have been identified 
+      as a fault and addressed in testing. The FAA and Boeing also did not supply necessary information to pilots about the handling of the 737 MAX to the detriment of the 
+      safety of the aircraft. Additionally, the FAA also did not perform proper inspection of the aircraft and delegated far more to a corporation than it ever should have. 
+      The reason the FAA did not preform adequete inspections is because the people at the FAA did not have the technical understanding to properly grasp the system Boeing
+      engineers had design. The only experts were the Boeing engineers and the FAA decised these decision were best left to the experts. 
     </p>
   </div>
 
-  <!-- GREEN CALLOUT — for future work or next steps -->
-  <div class="callout green">
-    Future work / next steps: describe where this project could go next,
-    what improvements you'd make, or how it connects to your broader goals
-    in engineering or medicine.
-  </div>
 
-  <!-- CTA BUTTONS — link to GitHub, report, presentation, etc. -->
-  <div class="proj-links">
-    <a href="#" class="btn btn-primary">View on GitHub</a>
-    <a href="#" class="btn btn-outline">Download Report</a>
-    <a href="#" class="btn btn-outline">View Presentation</a>
-  </div>
 
-  <div id="pdf-viewer" style="margin-top: 3rem; border: 1px solid var(--border);">
-  <div style="
-    padding: 0.75rem 1rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  ">
-    <span>Project Report</span>
-    <a href="files/your-report.pdf" download class="btn btn-outline"
-       style="padding: 0.3rem 0.9rem; font-size: 0.65rem;">
-      Download ↓
-    </a>
-  </div>
-  <iframe
-    src="files/your-report.pdf"
-    width="100%"
-    height="800px"
-    style="display: block; border: none; background: var(--surface);"
-  >
-    <p style="padding:1rem; color: var(--muted); font-size:0.8rem;">
-      Your browser can't display this PDF.
-      <a href="files/your-report.pdf" download style="color: var(--accent);">Click here to download it instead.</a>
+
+  <!-- SECTION: Solutions -->
+  <div class="divider"><span class="divider-label">Solutions and Practical Constraint</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>
+      Now we can start to think about how these ethical failings could have been prevented and how they will be prevented in the future. Regulatory agencies should not be 
+      allowed to delegate their duties to the companies they regulate under any circumstance. If they need expert opinions they do not have, they may seek out third party engineers 
+      who work in similar fields but are not direct competitors. This will allow for proper safety inspection to ensure consumers are safe in using products.
+      Next, engineers in 
+      companies that present risks of harm or death to consumers should be free to make their own decisions regarding the design and readiness of the projects they are working on.
+      This would involve separating the business and design parts of these companies to allow for engineering freedom. Additonally, necessary infomation about changes
+      to the product must be disclosed to all parties involed. 
+      
+      Finally, when incidents occur, actors or objects involved in  
+      the incident should be prevented from continuing in the open market until a third party inspection of the incident is concluded. This third party report must be made public 
+      so that it can be reviewed and not covered up by the parties involved.
     </p>
-  </iframe>
-</div>
+    <p>
+      These solution are great in theory but may run into some practical issue when trying to implement them. It is also important to understand where our solutions may run into issues
+      and how they might be address. One constraint is that if Boeing all of the changes they make to the plane to pilots it may cause an overload of infomation. This could cause
+      important point to be missed and cause more issues than the solution fixes. This could be address by having the information go through the regulatory agency before reaching 
+      pilots where important points can be highlighted. However, this bring up another issue in that these regulatory agencies maybe not be the experts on the systems they are 
+      reviewing. Bring in outside independent engineering would helpful but these would not be perfect opinions on plane specifics. The only people who are the true 
+      experts on the system are the engineers designing the system, this is how the delagation issue occured in the first place. What could help with this is that the FAA could 
+      require Boeing to send detailed desriptions of what each system does and then the FAA can make informed decision alongs side other engineers about the decision made. 
+      Although, there is another problem with this solution.
+    </p>
+    <p>
+      Boeing would argue that they are being forced to reveal their company secerts where they may be leaked to their competitors. This is a valid concern as detailing their 
+      decision and designs would put a lot of their information at risk. However, the FAA should just be held to higher standards of information securty of company secerts. 
+      It is also a small issue when campared to the loss of human life that it is worth whatever losses Boeing might take. 
+    </p>
+    <p>
+      One final thing to consider is the independent analysis can take a long time to complete. This is seen in that the first indepth independent report came out a year
+      after the first crash occured. It could cause immense losses to airlines who had bought the 737 MAX if the plane had to be halted that long. However, this cost 
+      would be far outweighed by the benefits it would bring and could be counteracted by Boeing halting payments on planes purchased while the investigation is underway. 
+      If the plane is proved safe to continue operation then payments could continue and if not then airlines would be reimbursed by Boeing for their purchase. 
+    </p>
+  </div>
+
+
+
+
+  <!-- SECTION: Conclusion -->
+  <div class="divider"><span class="divider-label">Conclusion</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>
+      There are many other avenues that could be addressed to help prevent the deaths of the 346 people, but these are the ones that I consider to be the most severe. If these were in place,  
+      then the accident would not have occurred or after the first crash more deaths could have been prevented. Going forward, as a society, we must take the Boeing crashes as a 
+      learning opportunity to better our practices and how we approach public safety. 
+    </p>
+  </div>
 
 </div><!-- end .content -->
 
