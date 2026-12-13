@@ -12,7 +12,7 @@
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PROJECT NAME — Erik Salamanca</title>
+  <title>Blade Design</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,7 +196,8 @@
     }
     .proj-body p strong { color: var(--text); font-weight: 500; }
 
-    /* SINGLE IMAGE */
+    /* SINGLE IMAGE
+       FIX: images show in full at natural proportions; no cropping, no hover zoom */
     .img-block {
       margin: 2.5rem 0;
       border: 1px solid var(--border);
@@ -204,11 +205,11 @@
       background: var(--surface);
     }
     .img-block img {
-      width: 100%; display: block;
-      object-fit: cover;
-      transition: transform 0.4s;
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
-    .img-block:hover img { transform: scale(1.015); }
     .img-caption {
       padding: 0.75rem 1rem;
       font-size: 0.68rem;
@@ -217,7 +218,9 @@
       border-top: 1px solid var(--border);
     }
 
-    /* TWO IMAGES SIDE BY SIDE */
+    /* TWO IMAGES SIDE BY SIDE
+       FIX: removed forced 4/3 aspect ratio + object-fit: cover + hover zoom,
+       which were cropping the figures */
     .img-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -226,14 +229,19 @@
       margin: 2.5rem 0;
       border: 1px solid var(--border);
     }
-    .img-grid-2 .img-cell { background: var(--surface); overflow: hidden; }
-    .img-grid-2 .img-cell img {
-      width: 100%; display: block;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      transition: transform 0.4s;
+    .img-grid-2 .img-cell {
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
-    .img-grid-2 .img-cell:hover img { transform: scale(1.02); }
+    .img-grid-2 .img-cell img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
     .img-grid-2 .img-caption {
       padding: 0.6rem 0.8rem;
       font-size: 0.65rem;
@@ -241,9 +249,10 @@
       letter-spacing: 0.05em;
       border-top: 1px solid var(--border);
       background: var(--surface);
+      margin-top: auto;
     }
 
-    /* THREE IMAGES IN A ROW */
+    /* THREE IMAGES IN A ROW (same fix applied) */
     .img-grid-3 {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -254,12 +263,12 @@
     }
     .img-grid-3 .img-cell { background: var(--surface); overflow: hidden; }
     .img-grid-3 .img-cell img {
-      width: 100%; display: block;
-      aspect-ratio: 1;
-      object-fit: cover;
-      transition: transform 0.4s;
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: auto;
+      object-fit: contain;
     }
-    .img-grid-3 .img-cell:hover img { transform: scale(1.03); }
 
     /* CALLOUT BOX */
     .callout {
@@ -324,6 +333,34 @@
     }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
+
+    /* ADDED: subsection headings, tables, figure helpers */
+    .proj-body h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2rem 0 0.8rem;
+    }
+    .table-wrap { overflow-x: auto; margin: 2rem 0 0.6rem; border: 1px solid var(--border); background: var(--surface); }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; line-height: 1.5; }
+    .data-table th, .data-table td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .data-table th:last-child, .data-table td:last-child { border-right: none; }
+    .data-table th { background: var(--surface2); color: var(--text); font-weight: 500; }
+    .data-table td { color: var(--muted); }
+    .data-table tr:last-child td { border-bottom: none; }
+    .table-caption { font-size: 0.68rem; color: var(--text); letter-spacing: 0.06em; font-weight: 500; text-align: center; margin: 0.6rem 0 0.4rem; }
+    .table-note { font-size: 0.68rem; color: var(--muted); text-align: center; margin-bottom: 2rem; }
+    .img-caption-solo {
+      padding: 0.75rem 1rem; font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.06em; border: 1px solid var(--border); border-top: none;
+      background: var(--surface); margin: -2.5rem 0 2.5rem;
+    }
+    .img-placeholder { min-height: 220px; background: var(--surface2); }
+    /* once a real image loads, don't force the placeholder height */
+    .img-placeholder[src]:not([src=""]) { min-height: 0; }
+    .eq { overflow-x: auto; margin: 0.5rem 0 1.4rem; color: var(--text); }
+
     /* ANIMATIONS */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -348,17 +385,13 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="index.html">J·E</a>
-  <a class="nav-back" href="index.html">Back to Portfolio</a>
+  <a class="nav-logo" href="index.html">E·S</a>
+  <a class="nav-back" href="projects.html">Back to Projects</a>
 </nav>
 
-<!-- HERO IMAGE
-     Replace src="YOUR-HERO-IMAGE.jpg" with your actual image file.
-     Recommended size: 1600x700px, landscape.
-     The placeholder shows automatically if the image fails to load.
--->
+<!-- HERO IMAGE: replace src with your image -->
 <div class="hero">
-  <img src="YOUR-HERO-IMAGE.jpg" alt="Project hero image"
+  <img src="Images/Blade-Design-Hero-Image.png" alt="Project hero image"
        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
   <div class="hero-placeholder" style="display:none">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
@@ -370,195 +403,191 @@
   <div class="hero-overlay"></div>
 </div>
 
-<!-- MAIN CONTENT -->
 <div class="content">
 
-  <!-- HEADER: tags, title, subtitle, stats -->
   <div class="proj-meta">
-    <!-- Add/remove/rename tags to match your project -->
-    <span class="proj-tag">Mechanical Engineering</span>
-    <span class="proj-tag">Python</span>
-    <span class="proj-tag">Research</span>
-    <span class="proj-date">Month Year</span>
+    <span class="proj-tag">Design</span>
+    <span class="proj-tag">Engineering</span>
+    <span class="proj-tag">Analysis</span>
+    <span class="proj-tag">CAD</span>
+    <span class="proj-date">December 14, 2026</span>
   </div>
 
-  <h1 class="proj-title">Your Project <em>Title Here</em></h1>
+  <h1 class="proj-title">Blade Design</h1>
 
   <p class="proj-subtitle">
-    A one or two sentence summary of what this project is and why it matters.
-    Keep it punchy — this is the hook that makes someone want to keep reading.
+    Kyra McCarrick, Ethan Kim, Kat Volkova, Erik Salamanca
   </p>
 
-  <!-- QUICK STATS — edit or remove cells as needed -->
-  <div class="proj-stats">
-    <div class="proj-stat">
-      <div class="proj-stat-label">Role</div>
-      <div class="proj-stat-value">Lead Designer</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Duration</div>
-      <div class="proj-stat-value">3 months</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Tools</div>
-      <div class="proj-stat-value">SolidWorks, Python</div>
-    </div>
-    <div class="proj-stat">
-      <div class="proj-stat-label">Status</div>
-      <div class="proj-stat-value">Completed</div>
-    </div>
-  </div>
-
-  <!-- SECTION: OVERVIEW -->
-  <div class="divider"><span class="divider-label">Overview</span><div class="divider-line"></div></div>
+  <div class="divider"><span class="divider-label">Part 1. Executive Summary</span><div class="divider-line"></div></div>
 
   <div class="proj-body">
-    <p>
-      Write your project overview here. Describe the problem you were solving,
-      the context it came from, and why it was worth pursuing.
-      <strong>Bold key terms or findings</strong> to help readers scan quickly.
-    </p>
-    <p>
-      Add a second paragraph for more context — background research, inspiration,
-      or the constraints you were working within.
-    </p>
+    <p>This report presents the aerodynamic design, structural verification, iterative refinement, and wind-tunnel evaluation of a three-bladed horizontal-axis wind turbine rotor for the MAE 4272 laboratory. The design goal was to maximize shaft power extraction across a prescribed Weibull wind distribution (shape factor \(k = 5\), scale factor \(c = 5\) m/s), targeting a design wind speed of 5.35 m/s, the speed that contributes the most energy under this distribution. The rotor also had to satisfy geometric, material, and facility limits: a 6.0 in maximum blade span (0.18 m tip radius), axial overhang below 2.0 in, Accura 25 bending stress below 55 MPa, and rotational speed below the 3000 RPM safety ceiling (2000 RPM design target).</p>
+    <p>Using a MATLAB Blade Element Momentum (BEM) optimization script paired with NACA 4412 XFOIL polars and 3D CAD lofting, we generated spanwise chord and twist distributions. After an initial prototype proved overly drag-dominated (our "Drag Machine"), we made three targeted geometric revisions: thinning the trailing edge to cut wake drag, increasing the root pitch angle to prevent root stall and improve startup torque, and expanding the blade planform area to increase lift.</p>
+    <p>Tested at 3.91–5.58 m/s, the rotor ran safely up to 2379 RPM, and its peak power rose from 0.27 W to at least 1.57 W, giving a Weibull-weighted expected power of 0.70 W. At 5.13 m/s it delivered 0.99 W, about 2.5× the Lab 4 reference rotor (Blade 7). However, measured power at the design speed was about 1.3 W (\(C_p \approx 0.14\)), one third of the BEM prediction (3.9 W, \(C_p = 0.43\)), and peak \(C_p\) (0.152) occurred at \(\lambda = 4.3\text{–}4.8\) rather than the design value of \(\lambda = 7\). We attribute this gap to bearing friction, tip losses, and the added solidity of the widened chord, so the next design should be optimized near \(\lambda \approx 4.5\), with measured friction and tip-loss corrections in the BEM model.</p>
   </div>
 
-  <!-- SINGLE FULL-WIDTH IMAGE -->
-  <div class="img-block">
-    <img src="YOUR-IMAGE-1.jpg" alt="Description of image"
-         onerror="this.style.height='180px'; this.style.background='#161616';" />
-    <div class="img-caption">Fig. 1 — Caption describing what is shown in this image.</div>
-  </div>
-
-  <!-- SECTION: APPROACH -->
-  <div class="divider"><span class="divider-label">Approach</span><div class="divider-line"></div></div>
+  <div class="divider"><span class="divider-label">Part 2. Context, Objectives, and Design Constraints</span><div class="divider-line"></div></div>
 
   <div class="proj-body">
-    <p>
-      Explain your methodology here. How did you break down the problem?
-      What decisions did you make and why? This is a good place to show
-      your engineering or scientific thinking.
-    </p>
+    <h3>2.1 Engineering Context and Objectives</h3>
+    <p>Small-scale wind turbines in subsonic wind tunnels operate at low chord Reynolds numbers (\(Re \approx 3 \times 10^4\) to \(8 \times 10^4\)), where laminar boundary-layer separation, finite trailing-edge print thickness, and static bearing friction strongly penalize net shaft power. Our primary objective was to maximize the Weibull-weighted expected power of a rotor operating within the geometric and operational limits of the Big Blue wind tunnel. Because power scales with the cube of wind speed, we optimized at the speed that maximizes the energy contribution \(U^3 \cdot f(U)\) of the site distribution (\(k = 5\), \(c = 5\) m/s). Setting its derivative to zero gives \((U/c)^5 = 7/5\), which yields a design wind speed of 5.35 m/s. Secondary objectives were to: (1) maximize shaft power (\(P = Q\Omega\)) and power coefficient (\(C_p\)) at the design wind speed; (2) sustain high efficiency across 3.9–5.6 m/s; and (3) generate enough low-RPM torque to overcome static drivetrain friction.</p>
+    <h3>2.2 Geometric, Material, and Facility Constraints</h3>
+    <p>Table 1 summarizes the governing constraints and verification status for our final design.</p>
   </div>
 
-  <!-- CALLOUT BOX — highlight a key insight or finding -->
-  <div class="callout">
-    Key insight or important result goes here. Use this box to highlight
-    something you want to make sure the reader notices — a finding, a
-    design decision, or a constraint that shaped everything else.
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Parameter</th><th>Allowable Limit / Target</th><th>Rationale</th><th>Team 173 Final Design</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Blade Span (excluding hub)</td><td>\(\leq 6.00\ in\) (\(15.24\ cm\))</td><td>Fit in test section, limit blockage</td><td>\(6.00\ in\) (\(R = 7.00\ in\))</td><td>Satisfied</td></tr>
+        <tr><td>Maximum Axial Overhang</td><td>\(< 2.00\ in\) downstream</td><td>Clearance</td><td>\(1.306\ in\)</td><td>Satisfied</td></tr>
+        <tr><td>Hub Attachment Fit</td><td>Exact interface tolerances</td><td>Secure blade mounting</td><td>\(0.545\ in\) height, \(0.245\ in\) radius</td><td>Satisfied</td></tr>
+        <tr><td>Bending Stress (Accura 25)</td><td>\(< 55.0\ MPa\) flexural strength</td><td>Prevent blade from exploding</td><td>\(3.22\ MPa\) at \(10\ m/s\) gust (\(FoS = 17.1\))</td><td>Satisfied</td></tr>
+        <tr><td>Torque &amp; Thermal Limit (B5Z)</td><td>\(0.07\text{–}3.50\ N\,cm\); \(\leq 2.0\ W\) cont.</td><td>Controllable brake range</td><td>\(3.03\ N\,cm\) max predicted; \(< 30s\) dwell</td><td>Satisfied</td></tr>
+        <tr><td>Rotor Rotational Speed (\(\Omega\))</td><td>\(< 3000\ RPM\) ceiling (\(2000\ RPM\) target)</td><td>Prevent runaway</td><td>\(2379\ RPM\) max freespin</td><td>Satisfied</td></tr>
+      </tbody>
+    </table>
   </div>
+  <div class="table-caption">Table 1: Quantitative Design Constraints and Verification Summary</div>
+
+  <div class="divider"><span class="divider-label">Part 3. Design Process and Choices</span><div class="divider-line"></div></div>
 
   <div class="proj-body">
-    <p>
-      Continue explaining your process here. Add as many paragraphs as needed.
-    </p>
+    <h3>3.1 BEM Modeling and Operating Assumptions</h3>
+    <p>Our MATLAB optimization script combined 1D Actuator Disk momentum theory with 2D Blade Element Momentum (BEM) theory across 20 radial stations from hub (\(r_{hub} = 0.0254\ m\)) to tip (\(R = 0.1778\ m\)). Four core assumptions governed the model: (1) steady, incompressible flow (\(Tip\ Ma < 0.13\), \(\rho = 1.20\ kg/m^3\)); (2) ideal axial induction (\(a = 1/3\)) approaching the Betz limit (\(C_{p,max} = 16/27 = 0.593\)); (3) 2D quasi-steady XFOIL polars for the NACA 4412 cambered airfoil, chosen over symmetric sections for its positive camber lift at zero angle of attack and higher \(C_L/C_D\) at low \(Re\); and (4) neglected 3D tip losses and bearing friction during initial sizing.</p>
+    <p>At each radial station \(r\), local inflow angle \(\phi(r)\) and geometric pitch \(\beta(r)\) were computed to hold the airfoil at its peak \(C_L/C_D\) angle of attack (\(\alpha_{opt}\)):</p>
+    <div class="eq">\[ \phi(r) = \tan^{-1}\left(\frac{U_\infty (1-a)}{\omega r (1+a')}\right), \qquad \beta(r) = \phi(r) - \alpha_{opt} \]</div>
+    <p>Because tangential blade velocity \(\omega r\) increases linearly toward the tip, \(\phi(r)\) is steep near the hub and shallow near the tip, requiring high root pitch tapering to low tip pitch. Optimal chord \(c(r)\) followed the Betz distribution with geometric caps to taper smoothly from root to tip. Unlike less-tapered designs that generate large aerodynamic forces at long moment arms, we intentionally tapered our chord distribution aggressively toward the tip to reduce tip loading, keep root bending moments low, and prevent the blades from fracturing at the root during highspeed runaway.</p>
+    <h3>3.2 Initial Prototype Failure and Iterative Redesign</h3>
+    <p>Our initial prototype ("Drag Machine") failed to generate competitive torque due to three flaws: a blunt trailing edge caused by conservative print-tolerance modeling, an overly flat root pitch angle that left inner stations stalled, and narrow chord widths that could not overcome static bearing friction (It wasn’t able to rotate even with wind speed &gt; 8 m/s). In our final CAD model, we implemented three targeted modifications:</p>
   </div>
 
-  <!-- TWO IMAGES SIDE BY SIDE -->
-  <div class="img-grid-2">
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-2A.jpg" alt="Description"
-           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
-      <div class="img-caption">Fig. 2a — Caption for left image.</div>
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-2B.jpg" alt="Description"
-           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
-      <div class="img-caption">Fig. 2b — Caption for right image.</div>
-    </div>
-  </div>
-
-  <!-- SECTION: RESULTS -->
-  <div class="divider"><span class="divider-label">Results</span><div class="divider-line"></div></div>
-
-  <div class="proj-body">
-    <p>
-      Describe your results and outcomes. Be specific — numbers, comparisons,
-      and concrete takeaways are more compelling than vague claims.
-    </p>
-  </div>
-
-  <!-- BULLET LIST — key outcomes or findings -->
   <ul class="proj-list">
-    <li><strong>Result one:</strong> describe the specific outcome or finding here.</li>
-    <li><strong>Result two:</strong> another key result with specific detail.</li>
-    <li><strong>Result three:</strong> a third takeaway, lesson learned, or metric.</li>
-    <li><strong>Result four:</strong> add or remove list items as needed.</li>
+    <li><strong>1. Thinned Trailing Edge:</strong> Reduced trailing-edge thickness to the minimum reliable Accura 25 print resolution, cutting base wake drag.</li>
+    <li><strong>2. Increased Root Pitch Angle:</strong> Steepened inner twist angles to align with steep hub inflow vectors and convert the root into a positive torque contributor.</li>
+    <li><strong>3. Expanded Blade Planform Area:</strong> Widened the spanwise chord distribution \(c(r)\) while preserving tip taper to boost total lift and startup torque within the \(2.00\,in\) axial overhang limit.</li>
   </ul>
 
-  <!-- THREE IMAGES IN A ROW — good for process shots or iterations -->
-  <div class="img-grid-3">
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3A.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#161616';" />
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3B.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#1e1e1e';" />
-    </div>
-    <div class="img-cell">
-      <img src="YOUR-IMAGE-3C.jpg" alt="Description"
-           onerror="this.style.height='180px'; this.style.background='#161616';" />
-    </div>
+  <div class="img-block">
+    <img src="Images/Blade-Design-Figure-1.png" alt="Figure 1" class="img-placeholder"
+         onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    <div class="img-caption">Figure 1: Side-by-side CAD comparison of (a) initial "Drag Machine" and (b) final Team 173 rotor with larger dimensions (\(6.00\,in\) span, \(1.994\,in\) overhang).</div>
   </div>
-
-  <!-- SECTION: REFLECTION -->
-  <div class="divider"><span class="divider-label">Reflection</span><div class="divider-line"></div></div>
 
   <div class="proj-body">
-    <p>
-      What did you learn? What would you do differently? This section shows
-      self-awareness and growth — qualities that matter to research advisors,
-      employers, and admissions committees alike.
-    </p>
+    <h3>3.3 Structural and Brake Authority Verification</h3>
+    <p>At \(U_{des} = 5.35\ m/s\) (\(P_{wind} = \tfrac{1}{2}\rho A U_\infty^3 = 9.13\ W\)), idealized efficiency (\(C_p = 0.43\)) predicts \(P_{mech} = 3.93\ W\) and \(Q_{des} = 1.88\ N\,cm\) at \(2000\ RPM\), rising to \(Q_{max} = 3.03\ N\,cm\) near stall (\(C_{Q,max} = 0.10\)), within the B5Z brake limit (\(3.50\ N\,cm\)).</p>
+    <p>Because slip heat (\(RPM \times \tfrac{Q}{960} = 3.92\ W\)) exceeds the \(2.0\ W\) continuous rating, loaded test dwell times were restricted to under \(30s\). Under a conservative Weibull runaway gust (\(U_{gust} = 10\ m/s\)), 20-station BET thrust integration and conservative rectangular-beam stress analysis (\(\sigma_r = \tfrac{6M_r}{ch^2}\), \(h = 0.12c\)) yielded a peak mid-span bending stress of (\(3.22\ MPa\)),safely below Accura 25's \(55.0\ MPa\) flexural strength (\(FoS = 17.1\)).</p>
   </div>
 
-  <!-- GREEN CALLOUT — for future work or next steps -->
-  <div class="callout green">
-    Future work / next steps: describe where this project could go next,
-    what improvements you'd make, or how it connects to your broader goals
-    in engineering or medicine.
+  <div class="img-grid-2">
+    <div class="img-cell">
+      <img src="Images/Blade-Design-Figure-2a.png" alt="Figure 2a"
+           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
+      <div class="img-caption">Fig. 2a: Axial thrust force vs radial position.</div>
+    </div>
+    <div class="img-cell">
+      <img src="Images/Blade-Design-Figure-2b.png" alt="Figure 2b"
+           onerror="this.style.height='200px'; this.style.background='#1e1e1e';" />
+      <div class="img-caption">Fig. 2b: Bending Moment vs radial position.</div>
+    </div>
+  </div>
+  <div class="img-block">
+    <img src="Images/Blade-Design-Figure-2c.png" alt="Figure 2c" class="img-placeholder"
+         onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    <div class="img-caption">Figure 2c: Normal bending stress vs radial position.</div>
   </div>
 
-  <!-- CTA BUTTONS — link to GitHub, report, presentation, etc. -->
-  <div class="proj-links">
-    <a href="#" class="btn btn-primary">View on GitHub</a>
-    <a href="#" class="btn btn-outline">Download Report</a>
-    <a href="#" class="btn btn-outline">View Presentation</a>
+  <div class="divider"><span class="divider-label">Part 4. Performance Assessment Approach</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>Raw LabVIEW channel output, Pitot-static differential pressure \(\Delta p\), shaft RPM, brake current \(I\), and calibrated shaft torque \(Q\), were reduced into five quantitative metrics (using \(A = \pi R^2 = 0.09931\,m^2\), \(\rho = \dfrac{P_{atm}}{R_{air} \cdot T_\infty}\)):</p>
+    <div class="eq">\[ U_\infty = \sqrt{\frac{2\Delta p}{\rho}}, \qquad P_{mech} = Q\omega = Q\left(RPM \times \frac{2\pi}{60}\right) \]</div>
+    <div class="eq">\[ C_p = \frac{P_{mech}}{\tfrac{1}{2}\rho A U_\infty^3}, \qquad \lambda = \frac{\omega R}{U_\infty}, \qquad \overline{P}_{expected} = \int_0^\infty P(U)\left(\frac{U}{5}\right)^4 \exp\left(-\left(\frac{U}{5}\right)^5\right) dU \]</div>
+    <p>To eliminate transducer bias and magnetic brake hysteresis, the differential pressure sensor was zeroed at \(U_\infty = 0\) prior to runs, and brake current was swept strictly upward from \(0\,mA\) to stall arrest (\(\sim 70\text{–}90\ mA\)) across four ascending wind-speed blocks (\(3.91\), \(4.58\), \(5.13\), and \(5.58\,m/s\)). At \(5.58\ m/s\), sweeps started at \(59\ mA\) to prevent runaway overspeeding, as directed by our Lab TA. Each setpoint settled for about 5 seconds before logging \(3\text{–}5\) replicate samples, keeping loaded dwell times under \(30s\).</p>
+  </div>
+
+  <div class="divider"><span class="divider-label">Part 5. Results and Discussion</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <h3>5.1 Dimensional Power Curves and Wind-Speed Scaling</h3>
+    <p>The final rotor operated without structural delamination or hub slippage across all runs, peaking at \(2379\ RPM\) free-spin (safely below the \(3000\ RPM\) limit). As shown in <strong>Table 2</strong> and <strong>Figure 3</strong>, peak shaft power rose nearly sixfold from \(0.27\ W\) at \(3.91\ m/s\) to \(1.57\ W\) at \(5.58\ m/s\), while optimal speed shifted from \(1006\ RPM\) to \(1279\ RPM\) to preserve similarity (\(\lambda_{opt} = 4.23\text{–}4.73\)).</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Mean U<sub>∞</sub> [m/s]</th><th>Free-Spin [RPM]</th><th>Peak Power Pmax [W]</th><th>Speed at Pmax [RPM]</th><th>Torque at Pmax [N-cm]</th><th>Max C<sub>p</sub></th><th>Optimal λ</th><th>Max Torque [N-cm]</th></tr></thead>
+      <tbody>
+        <tr><td><strong>3.91</strong></td><td>1727</td><td><strong>0.270</strong></td><td>1006</td><td>0.26</td><td>0.076</td><td>4.8</td><td>0.28</td></tr>
+        <tr><td><strong>4.58</strong></td><td>2113</td><td><strong>0.520</strong></td><td>1063</td><td>0.47</td><td>0.091</td><td>4.3</td><td>0.49</td></tr>
+        <tr><td><strong>5.13</strong></td><td>2379</td><td><strong>0.985</strong></td><td>1187</td><td>0.79</td><td>0.122</td><td>4.3</td><td>0.81</td></tr>
+        <tr><td><strong>5.58</strong></td><td>2112*</td><td><strong>1.574</strong></td><td>1279</td><td>1.18</td><td>0.152</td><td>4.3</td><td>1.18</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-caption">Table 2: Summary of Experimental Wind-Tunnel Performance</div>
+  <div class="table-note">*Sweep at \(5.58\,m/s\) initiated at \(59\,mA\) brake load to avoid overspeeding.</div>
+
+  <div class="img-grid-2">
+    <div class="img-cell">
+      <img src="Images/Blade-Design-Figure-3.png" alt="Figure 3" class="img-placeholder"
+           onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    </div>
+    <div class="img-cell">
+      <img src="Images/Blade-Design-Figure-4.png" alt="Figure 4" class="img-placeholder"
+           onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    </div>
+  </div>
+  <div class="img-caption-solo">Figure 3 (left): Shaft power \(P\) vs. rotation rate across all four wind speeds. Figure 4 (right): Shaft power vs. wind speed at constant RPMs compared with cubic scaling</div>
+
+  <div class="proj-body">
+    <p>Constant-RPM slices (<strong>Figure 4</strong>) confirm that 1300 RPM maximizes power above \(4.8\ m/s\) (\(0.90\ W\) at \(5.13\ m/s\); \(1.57\ W\) at \(5.58\ m/s\)), whereas 1000 RPM slightly leads at lower wind speeds by avoiding high tip drag. Experimental power rises steeper than ideal \(P \propto V^3\) scaling because higher Reynolds numbers increase airfoil \(C_L/C_D\) while fixed bearing friction consumes a smaller share of total wind power.</p>
+    <h3>5.2 Benchmark Comparison and Dimensionless Model Evaluation</h3>
+    <p>Compared against Lab 4's tapered, twisted, cambered Blade 7 (\(0.40\ W\) at \(5.0\ m/s\), <strong>Figure 5</strong>), our rotor generated \(0.99\ W\) at \(5.13\ m/s\) (a 2.4x or 144% gain) and still outperformed Blade 7 by +29% even when tested at a lower \(4.58\ m/s\) wind speed (\(0.52\ W\)).</p>
+  </div>
+
+  <div class="img-block">
+    <img src="Images/Blade-Design-Figure-5.png" alt="Figure 5" class="img-placeholder"
+         onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    <div class="img-caption">Figure 5 : Power curve comparison against Lab 4 reference rotor Blade 7.</div>
+  </div>
+  <div class="img-block">
+    <img src="Images/Blade-Design-Figure-6.png" alt="Figure 6" class="img-placeholder"
+         onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    <div class="img-caption">Figure 6: Dimensionless power coefficient \(C_p\) vs. tip-speed ratio \(\lambda\).</div>
+  </div>
+
+  <div class="proj-body">
+    <p>Dimensionless \(C_p\)–\(\lambda\) curves (<strong>Figure 6</strong>) collapsed onto \(\lambda_{opt} = 4.23\text{–}4.27\) across \(4.58\text{–}5.58\,m/s\) (\(C_{p,max} = 0.148\), \(\overline{P}_{expected} = 0.70\,W\)), trailing our idealized BEM predictions (\(3.93\,W\) at \(5.35\,m/s\); \(\lambda_{des} = 7.0\)). This discrepancy stems from three unmodeled effects: (1) bearing and brake-seal friction torque consuming power linearly with RPM and pulling peak efficiency toward lower \(\lambda\); (2) 3D Prandtl tip losses reducing outer-span lift; and (3) low-\(Re\) boundary-layer degradation relative to smooth XFOIL polars.</p>
+    <h3>5.3 Unexpected Behavior and Iteration 3 Roadmap</h3>
+    <p>At \(5.13\ m/s\) (<strong>Figure 7</strong>), power plateaued between \(1150\) and \(1450\ RPM\) (\(0.88\text{–}0.99\ W\)) as progressive root separation offset outer-span torque gains, before heavy braking triggered fullspan stall below \(1150\ RPM\), dropping speed from \(968\) to \(178RPM\) and saturating shaft torque at \(8.1\ mN\,m\) (\(0.81\ N\,cm\)). Additionally, static friction delayed self-starting, and Pitot velocity drifted upward by 0.11 - 0.14 m/s per sweep due to tunnel air warming and changing blockage. For Iteration 3, we recommend: (1) selecting a gentler-stalling low-\(Re\) airfoil (e.g., SG6043) with steeper root twist for higher starting torque; (2) embedding measured bearing friction and Prandtl tip-loss factors into the MATLAB optimizer; and (3) pre-warming the tunnel and rezeroing the transducer before every sweep.</p>
+  </div>
+
+  <div class="img-block">
+    <img src="Images/Blade-Design-Figure-7.png" alt="Figure 7" class="img-placeholder"
+         onerror="this.style.height='220px'; this.style.background='#ecebfa';" />
+    <div class="img-caption">Figure 7: Pre-stall power plateau, stall drop-off, and torque saturation</div>
+  </div>
+
+  <div class="divider"><span class="divider-label">Part 6. Conclusion</span><div class="divider-line"></div></div>
+
+  <div class="proj-body">
+    <p>We successfully redesigned an initial drag-dominated prototype into a structurally sound, liftdriven wind turbine rotor that satisfied all geometric, material, and safety constraints. Reaching \(1.57\ W\) peak power at \(5.58\ m/s\) (\(2379\ RPM\) max free-spin) and outperforming Lab 4's Blade 7 by \(2.4\times\) validated our three geometric modifications, while \(C_p\)-\(\lambda\) analysis pinpointed bearing friction, tip losses, and low-RPM stall as the primary drivers shifting peak efficiency to \(\lambda \approx 4.2\text{–}4.7\).</p>
   </div>
 
   <div id="pdf-viewer" style="margin-top: 3rem; border: 1px solid var(--border);">
-  <div style="
-    padding: 0.75rem 1rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  ">
-    <span>Project Report</span>
-    <a href="files/your-report.pdf" download class="btn btn-outline"
-       style="padding: 0.3rem 0.9rem; font-size: 0.65rem;">
-      Download ↓
-    </a>
+    <div style="padding: 0.75rem 1rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2); border-bottom: 1px solid var(--border); background: var(--surface); display: flex; justify-content: space-between; align-items: center;">
+      <span>Project Report</span>
+      <a href="PDF's/4272-Final-Report.pdf" download class="btn btn-outline" style="padding: 0.3rem 0.9rem; font-size: 0.65rem;">Download ↓</a>
+    </div>
+    <iframe src="PDF's/4272-Final-Report.pdf" width="100%" height="800px" style="display: block; border: none; background: var(--surface);">
+      <p style="padding:1rem; color: var(--muted); font-size:0.8rem;">
+        Your browser can't display this PDF.
+        <a href="PDF's/4272-Final-Report.pdf" download style="color: var(--accent);">Click here to download it instead.</a>
+      </p>
+    </iframe>
   </div>
-  <iframe
-    src="files/your-report.pdf"
-    width="100%"
-    height="800px"
-    style="display: block; border: none; background: var(--surface);"
-  >
-    <p style="padding:1rem; color: var(--muted); font-size:0.8rem;">
-      Your browser can't display this PDF.
-      <a href="files/your-report.pdf" download style="color: var(--accent);">Click here to download it instead.</a>
-    </p>
-  </iframe>
-</div>
 
 </div><!-- end .content -->
 
